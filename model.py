@@ -16,7 +16,7 @@ from sklearn.metrics import (
 )
 
 
-# STEP 7: SPLIT DATA
+#  SPLIT DATA
 
 def split_data(features, labels, test_size=0.20, random_seed=123):
     """
@@ -33,7 +33,7 @@ def split_data(features, labels, test_size=0.20, random_seed=123):
     )
 
 
-# STEP 8: TRAIN THE RANDOM FOREST MODEL
+#  TRAIN THE RANDOM FOREST MODEL
 
 def train_model(training_features, training_labels,
                 n_estimators=100, random_seed=123,
@@ -57,7 +57,7 @@ def train_model(training_features, training_labels,
     return model
 
 
-# STEP 9: PREDICT PROTEIN CLASSES
+#  PREDICT PROTEIN CLASSES
 
 def predict_classes(model, testing_features):
     """
@@ -69,7 +69,7 @@ def predict_classes(model, testing_features):
     return predicted_labels
 
 
-# STEP 10: EVALUATE THE MODEL
+#  EVALUATE THE MODEL
 
 def evaluate_model(testing_labels, predicted_labels):
     """

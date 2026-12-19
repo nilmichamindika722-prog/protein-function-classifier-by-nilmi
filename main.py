@@ -1,6 +1,9 @@
+# Import libraries for command-line arguments, error handling and data processing
 import argparse
 import sys
 import pandas as pd
+
+# Import functions for reading, validating and cleaning protein datasets
 
 from data_processing import (
     read_dataset,
@@ -8,7 +11,12 @@ from data_processing import (
     clean_dataset
 )
 
+# Import the function for converting protein sequences into numerical features
+
 from feature_extraction import build_feature_table
+
+# Import functions for data splitting, model training, prediction,
+# performance evaluation, result export and class weighting comparison
 
 from model import (
     split_data,
@@ -109,7 +117,7 @@ def main():
 
     print("\nBoth datasets passed validation.")
 
-    # STEPS 3 AND 4: Identify EC classes, clean and label
+    # Identify EC classes, clean and label
     ec1_clean = clean_dataset(
         ec1_data, "1", "Oxidoreductase"
     )
@@ -142,7 +150,7 @@ def main():
     print("\nFirst five feature rows:")
     print(features.head())
 
-    # STEP 7: Split data
+    # Split data
     class_labels = combined_data["Class"]
 
     training_features, testing_features, training_labels, testing_labels = split_data(
@@ -175,7 +183,7 @@ def main():
         print(cv_results.to_string(index=False))
         return
 
-    # STEP 8: Train the Random Forest model
+    # Train the Random Forest model
     model = train_model(
         training_features,
         training_labels,
@@ -200,7 +208,7 @@ def main():
     print("\nFirst 10 predicted classes:")
     print(predicted_labels[:10])
 
-    # STEP 10: Evaluate model performance
+    # Evaluate model performance
     accuracy, balanced_accuracy, matrix, report = evaluate_model(
         testing_labels,
         predicted_labels
@@ -214,7 +222,7 @@ def main():
 
     print("\nClassification report:")
     print(report)
-    # STEP 11: Save individual protein predictions
+    # Save individual protein predictions
     results = save_predictions(
         combined_data,
         testing_labels,

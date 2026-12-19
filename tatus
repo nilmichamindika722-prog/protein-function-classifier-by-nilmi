@@ -1,0 +1,89 @@
+[1mdiff --git a/main.py b/main.py[m
+[1mindex 5ca04f0..d5a7ded 100644[m
+[1m--- a/main.py[m
+[1m+++ b/main.py[m
+[36m@@ -109,7 +109,7 @@[m [mdef main():[m
+ [m
+     print("\nBoth datasets passed validation.")[m
+ [m
+[31m-    # STEPS 3 AND 4: Identify EC classes, clean and label[m
+[32m+[m[32m    # Identify EC classes, clean and label[m
+     ec1_clean = clean_dataset([m
+         ec1_data, "1", "Oxidoreductase"[m
+     )[m
+[36m@@ -142,7 +142,7 @@[m [mdef main():[m
+     print("\nFirst five feature rows:")[m
+     print(features.head())[m
+ [m
+[31m-    # STEP 7: Split data[m
+[32m+[m[32m    # Split data[m
+     class_labels = combined_data["Class"][m
+ [m
+     training_features, testing_features, training_labels, testing_labels = split_data([m
+[36m@@ -175,7 +175,7 @@[m [mdef main():[m
+         print(cv_results.to_string(index=False))[m
+         return[m
+ [m
+[31m-    # STEP 8: Train the Random Forest model[m
+[32m+[m[32m    # Train the Random Forest model[m
+     model = train_model([m
+         training_features,[m
+         training_labels,[m
+[36m@@ -200,7 +200,7 @@[m [mdef main():[m
+     print("\nFirst 10 predicted classes:")[m
+     print(predicted_labels[:10])[m
+ [m
+[31m-    # STEP 10: Evaluate model performance[m
+[32m+[m[32m    # Evaluate model performance[m
+     accuracy, balanced_accuracy, matrix, report = evaluate_model([m
+         testing_labels,[m
+         predicted_labels[m
+[36m@@ -214,7 +214,7 @@[m [mdef main():[m
+ [m
+     print("\nClassification report:")[m
+     print(report)[m
+[31m-    # STEP 11: Save individual protein predictions[m
+[32m+[m[32m    # Save individual protein predictions[m
+     results = save_predictions([m
+         combined_data,[m
+         testing_labels,[m
+[1mdiff --git a/model.py b/model.py[m
+[1mindex 2b3be08..3486168 100644[m
+[1m--- a/model.py[m
+[1m+++ b/model.py[m
+[36m@@ -16,7 +16,7 @@[m [mfrom sklearn.metrics import ([m
+ )[m
+ [m
+ [m
+[31m-# STEP 7: SPLIT DATA[m
+[32m+[m[32m#  SPLIT DATA[m
+ [m
+ def split_data(features, labels, test_size=0.20, random_seed=123):[m
+     """[m
+[36m@@ -33,7 +33,7 @@[m [mdef split_data(features, labels, test_size=0.20, random_seed=123):[m
+     )[m
+ [m
+ [m
+[31m-# STEP 8: TRAIN THE RANDOM FOREST MODEL[m
+[32m+[m[32m#  TRAIN THE RANDOM FOREST MODEL[m
+ [m
+ def train_model(training_features, training_labels,[m
+                 n_estimators=100, random_seed=123,[m
+[36m@@ -57,7 +57,7 @@[m [mdef train_model(training_features, training_labels,[m
+     return model[m
+ [m
+ [m
+[31m-# STEP 9: PREDICT PROTEIN CLASSES[m
+[32m+[m[32m#  PREDICT PROTEIN CLASSES[m
+ [m
+ def predict_classes(model, testing_features):[m
+     """[m
+[36m@@ -69,7 +69,7 @@[m [mdef predict_classes(model, testing_features):[m
+     return predicted_labels[m
+ [m
+ [m
+[31m-# STEP 10: EVALUATE THE MODEL[m
+[32m+[m[32m#  EVALUATE THE MODEL[m
+ [m
+ def evaluate_model(testing_labels, predicted_labels):[m
+     """[m
