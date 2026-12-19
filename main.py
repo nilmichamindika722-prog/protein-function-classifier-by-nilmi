@@ -104,14 +104,14 @@ def main():
     Run the complete protein function classification workflow.
     """
     args = parse_arguments()
-    # STEP 1: Read datasets
+    # Read datasets
     ec1_data = read_dataset(args.ec1)
     ec2_data = read_dataset(args.ec2)
     print("Original datasets")
     print("EC1 proteins:", len(ec1_data))
     print("EC2 proteins:", len(ec2_data))
 
-    # STEP 2: Validate datasets
+    # Validate datasets
     validate_dataset(ec1_data)
     validate_dataset(ec2_data)
 
@@ -141,7 +141,7 @@ def main():
     print("\nClass distribution:")
     print(combined_data["Class"].value_counts())
 
-    # STEPS 5 AND 6: Extract features and build feature table
+    # Extract features and build feature table
     features = build_feature_table(combined_data)
 
     print("\nNumber of proteins:", features.shape[0])
@@ -168,6 +168,7 @@ def main():
 
     print("\nTesting class distribution:")
     print(testing_labels.value_counts())
+    
         # Optional cross-validation
     if args.compare_weights:
         print("\nComparing class weighting strategies...")
