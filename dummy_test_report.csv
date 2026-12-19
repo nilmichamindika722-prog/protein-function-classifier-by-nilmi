@@ -1,0 +1,5 @@
+Entry,Actual_Class,Predicted_Class,Correct
+DUMMY_EC2_01,Transferase,Transferase,True
+DUMMY_EC1_03,Oxidoreductase,Oxidoreductase,True
+DUMMY_EC1_10,Oxidoreductase,Oxidoreductase,True
+DUMMY_EC2_02,Transferase,Transferase,True

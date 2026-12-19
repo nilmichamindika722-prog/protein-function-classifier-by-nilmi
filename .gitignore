@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.vscode/
+.venv/
+venv/
+protein_classifier_backup.py
+~$*.docx
+.DS_Store
+Thumbs.db
+.Rhistory
+protein_classifier.py
+protein_classifier_1.py
+predictions.csv
