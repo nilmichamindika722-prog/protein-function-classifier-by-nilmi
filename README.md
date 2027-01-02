@@ -47,26 +47,43 @@ Reviewed human and mouse protein datasets were used to evaluate software functio
 File or directory and Description 
 
 1.main.py - Controls the complete classification workflow 
+
 2.data_processing.py - Reads, validates and cleans input data 
+
 3.feature_extraction.py - Extracts numerical sequence features 
+
 4.model.py - Handles model training, prediction, evaluation, cross-validation and prediction export 
+
 5.data/ - Contains biological and artificial test datasets 
+
 6.tests/ - Contains automated unit tests 
+
 7.requirements.txt | Lists required external Python libraries 
+
 8.README.md | Provides software documentation and user instructions 
 
 ## 5. Algorithm Workflow
 
 1.Read the input datasets.
+
 2.Validate file formats, columns and protein sequences.
+
 3.Identify top-level EC classes.
+
 4.Clean and label the datasets.
+
 5.Extract sequence length and amino acid frequencies.
+
 6.Construct the numerical feature table.
+
 7.Perform a stratified training and testing split.
+
 8.Train the Random Forest classifier.
+
 9.Predict protein functional classes.
+
 10.Evaluate classification performance.
+
 11.Export individual protein predictions.
 
 The feature table contains 22 features:
@@ -147,8 +164,8 @@ The program displays:
 - Model configuration
 - Accuracy
 - Balanced accuracy
-- Confusion matrix
-- Classification report
+-Confusion matrix
+-Classification report
 
 The prediction CSV file contains four columns:
 
